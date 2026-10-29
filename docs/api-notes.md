@@ -27,6 +27,12 @@ les entités JPA. Les associations sont représentées par des identifiants (`re
 Cela évite la modification directe d'entités persistantes par les clients et limite le graphe
 JSON exposé par l'API.
 
+Les DTO utilisés en entrée sont validés avec Jakarta Bean Validation. Les champs obligatoires
+utilisent `@NotNull` ou `@NotBlank`, les montants utilisent `@DecimalMin("0.0")`, les textes
+utilisent `@Size`, et l'adresse électronique de `ClientDto` utilise `@Email`. Les contrôleurs
+déclenchent cette validation avec `@Valid` avant l'appel au service. La dépendance
+`spring-boot-starter-validation` est déclarée dans `pom.xml`.
+
 `@JsonBackReference` ignore le côté inverse d'une paire managed/back reference.
 `@JsonIgnore` ignore toujours la propriété concernée dans la sérialisation et la désérialisation.
 
@@ -43,6 +49,11 @@ générées par SpringDoc et permet aussi de les essayer. Les deux outils sont c
 | Identifiants MySQL en clair | Variables `DB_USERNAME` et `DB_PASSWORD` |
 | Logs SQL activés dans la configuration principale | Logs déplacés dans le profil `dev` |
 | Exceptions de persistance non traduites en 404 | Utilisation de `ResourceNotFoundException` |
+| Erreurs de saisie traitées séparément dans chaque contrôleur | `GlobalExceptionHandler` traite `MethodArgumentNotValidException` |
+
+Une requête invalide renvoie `400 Bad Request` avec un message indiquant les champs concernés.
+Un JSON mal formé ou une valeur d'énumération inconnue est également converti en réponse 400
+par `GlobalExceptionHandler`.
 
 ## E. Compréhension
 

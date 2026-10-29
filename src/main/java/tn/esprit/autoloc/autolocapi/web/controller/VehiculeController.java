@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.autolocapi.service.IVehiculeService;
@@ -25,12 +26,12 @@ public class VehiculeController {
     }
 
     @PostMapping
-    public ResponseEntity<VehiculeDto> create(@RequestBody VehiculeDto value) {
+    public ResponseEntity<VehiculeDto> create(@Valid @RequestBody VehiculeDto value) {
         return ResponseEntity.status(201).body(ApiDtoMapper.toDto(service.addVehicule(ApiDtoMapper.toEntity(value))));
     }
 
     @PutMapping("/{id}")
-    public VehiculeDto update(@PathVariable Long id, @RequestBody VehiculeDto value) {
+    public VehiculeDto update(@PathVariable Long id, @Valid @RequestBody VehiculeDto value) {
         VehiculeDto request = new VehiculeDto(id, value.immatriculation(), value.marque(), value.modele(),
                 value.categorie(), value.tarifJournalier(), value.statut(), value.agenceId());
         return ApiDtoMapper.toDto(service.updateVehicule(ApiDtoMapper.toEntity(request)));

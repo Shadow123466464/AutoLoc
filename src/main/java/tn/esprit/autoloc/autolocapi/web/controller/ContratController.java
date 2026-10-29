@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -37,7 +38,7 @@ public class ContratController {
     @Operation(summary = "Créer un contrat")
     @ApiResponses({@ApiResponse(responseCode = "201", description = "Contrat créé"),
             @ApiResponse(responseCode = "400", description = "Données invalides")})
-    public ResponseEntity<ContratDto> create(@RequestBody ContratDto value) {
+    public ResponseEntity<ContratDto> create(@Valid @RequestBody ContratDto value) {
         return ResponseEntity.status(201).body(ApiDtoMapper.toDto(service.addContrat(ApiDtoMapper.toEntity(value))));
     }
 
@@ -46,7 +47,7 @@ public class ContratController {
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Contrat modifié"),
             @ApiResponse(responseCode = "400", description = "Données invalides"),
             @ApiResponse(responseCode = "404", description = "Contrat introuvable")})
-    public ContratDto update(@PathVariable Long id, @RequestBody ContratDto value) {
+    public ContratDto update(@PathVariable Long id, @Valid @RequestBody ContratDto value) {
         ContratDto request = new ContratDto(id, value.dateSignature(), value.montantTotal(),
                 value.valide(), value.reservationId());
         return ApiDtoMapper.toDto(service.updateContrat(ApiDtoMapper.toEntity(request)));

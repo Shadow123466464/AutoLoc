@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.autolocapi.service.IAgenceService;
@@ -25,12 +26,12 @@ public class AgenceController {
     }
 
     @PostMapping
-    public ResponseEntity<AgenceDto> create(@RequestBody AgenceDto value) {
+    public ResponseEntity<AgenceDto> create(@Valid @RequestBody AgenceDto value) {
         return ResponseEntity.status(201).body(ApiDtoMapper.toDto(service.addAgence(ApiDtoMapper.toEntity(value))));
     }
 
     @PutMapping("/{id}")
-    public AgenceDto update(@PathVariable Long id, @RequestBody AgenceDto value) {
+    public AgenceDto update(@PathVariable Long id, @Valid @RequestBody AgenceDto value) {
         AgenceDto request = new AgenceDto(id, value.nom(), value.ville(), value.adresse(), value.telephone());
         return ApiDtoMapper.toDto(service.updateAgence(ApiDtoMapper.toEntity(request)));
     }

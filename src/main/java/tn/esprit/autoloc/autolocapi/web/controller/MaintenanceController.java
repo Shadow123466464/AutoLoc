@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.autolocapi.service.IMaintenanceService;
@@ -25,12 +26,12 @@ public class MaintenanceController {
     }
 
     @PostMapping
-    public ResponseEntity<MaintenanceDto> create(@RequestBody MaintenanceDto value) {
+    public ResponseEntity<MaintenanceDto> create(@Valid @RequestBody MaintenanceDto value) {
         return ResponseEntity.status(201).body(ApiDtoMapper.toDto(service.addMaintenance(ApiDtoMapper.toEntity(value))));
     }
 
     @PutMapping("/{id}")
-    public MaintenanceDto update(@PathVariable Long id, @RequestBody MaintenanceDto value) {
+    public MaintenanceDto update(@PathVariable Long id, @Valid @RequestBody MaintenanceDto value) {
         MaintenanceDto request = new MaintenanceDto(id, value.dateDebut(), value.dateFin(),
                 value.description(), value.vehiculeId());
         return ApiDtoMapper.toDto(service.updateMaintenance(ApiDtoMapper.toEntity(request)));

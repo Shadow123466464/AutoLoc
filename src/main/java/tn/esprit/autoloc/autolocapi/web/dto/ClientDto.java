@@ -1,7 +1,17 @@
 package tn.esprit.autoloc.autolocapi.web.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
-public record ClientDto(Long idClient, String nom, String prenom, String email,
-                        String telephone, String numPermis, LocalDate dateInscription) {
+public record ClientDto(Long idClient,
+                        @NotBlank @Size(max = 100) String nom,
+                        @NotBlank @Size(max = 100) String prenom,
+                        @NotBlank @Email @Size(max = 255) String email,
+                        @NotBlank @Size(max = 30) String telephone,
+                        @NotBlank @Size(max = 50) String numPermis,
+                        @NotNull @PastOrPresent LocalDate dateInscription) {
 }

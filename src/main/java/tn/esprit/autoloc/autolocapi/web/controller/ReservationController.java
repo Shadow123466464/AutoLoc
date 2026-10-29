@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.autolocapi.service.IReservationService;
@@ -25,12 +26,12 @@ public class ReservationController {
     }
 
     @PostMapping
-    public ResponseEntity<ReservationDto> create(@RequestBody ReservationDto value) {
+    public ResponseEntity<ReservationDto> create(@Valid @RequestBody ReservationDto value) {
         return ResponseEntity.status(201).body(ApiDtoMapper.toDto(service.addReservation(ApiDtoMapper.toEntity(value))));
     }
 
     @PutMapping("/{id}")
-    public ReservationDto update(@PathVariable Long id, @RequestBody ReservationDto value) {
+    public ReservationDto update(@PathVariable Long id, @Valid @RequestBody ReservationDto value) {
         ReservationDto request = new ReservationDto(id, value.dateDebut(), value.dateFin(), value.statut(),
                 value.clientId(), value.vehiculeId());
         return ApiDtoMapper.toDto(service.updateReservation(ApiDtoMapper.toEntity(request)));

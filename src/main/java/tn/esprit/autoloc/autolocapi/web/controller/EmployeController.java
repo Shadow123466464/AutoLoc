@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.autolocapi.domain.Employe;
@@ -26,7 +27,7 @@ public class EmployeController {
     }
 
     @PostMapping
-    public ResponseEntity<EmployeDto> create(@RequestBody EmployeRequest request) {
+    public ResponseEntity<EmployeDto> create(@Valid @RequestBody EmployeRequest request) {
         Employe value = new Employe();
         value.setNom(request.nom());
         value.setPrenom(request.prenom());
@@ -34,7 +35,7 @@ public class EmployeController {
     }
 
     @PutMapping("/{id}")
-    public EmployeDto update(@PathVariable Long id, @RequestBody EmployeRequest request) {
+    public EmployeDto update(@PathVariable Long id, @Valid @RequestBody EmployeRequest request) {
         Employe value = service.retrieveEmploye(id);
         value.setNom(request.nom());
         value.setPrenom(request.prenom());
