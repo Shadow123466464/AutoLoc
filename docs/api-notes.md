@@ -11,6 +11,11 @@
 | ContratController | DELETE `/api/contrats/{id}` | `removeContrat()` | 204 | 404 |
 | PaiementController | GET `/api/paiements` | `retrieveAllPaiements()` | 200 | — |
 | PaiementController | GET `/api/paiements/{id}` | `retrievePaiement(id)` | 200 | 404 |
+| ReservationController | POST `/api/reservations/{id}/client?nom=...&prenom=...` | `affecterReservationAClient()` | 200 | 400, 404 |
+| ReservationController | POST `/api/reservations/avec-contrat` | `creerReservationEtContratAssocie()` | 200 | 400 |
+| VehiculeController | POST `/api/vehicules/{id}/equipement/{idEquipement}` | `affecterVehiculeAEquipement()` | 200 | 404 |
+| VehiculeController | POST `/api/vehicules/maintenance?description=...&immatriculation=...` | `affecterMaintenanceAvehicule()` | 200 | 400, 404 |
+| ContratController | POST `/api/contrats/avec-reservation?dateSignature=...&dateDebut=...&dateFin=...` | `affecterContratAReservation()` | 200 | 400 |
 | Autres contrôleurs | Même schéma CRUD avec leur ressource plurielle | Interface de service correspondante | 200, 201, 204 | 400, 404 |
 
 ## B. Associations JSON
@@ -26,6 +31,14 @@ les entités JPA. Les associations sont représentées par des identifiants (`re
 `clientId`, `vehiculeId`, `agenceId` et `contratId`) dans les requêtes et les réponses.
 Cela évite la modification directe d'entités persistantes par les clients et limite le graphe
 JSON exposé par l'API.
+
+## F. Atelier 7 — affectations
+
+Les opérations d'affectation sont implémentées dans les services et marquées
+`@Transactional`. Le contrôleur ne fait que recevoir les paramètres et déléguer :
+`Reservation.client`, `Vehicule.equipements`, `Maintenance.vehicule` et
+`Contrat.reservation` sont modifiés dans la couche service, qui retourne ensuite un DTO.
+La création combinée enregistre d'abord la réservation, puis le contrat qui lui est associé.
 
 Les DTO utilisés en entrée sont validés avec Jakarta Bean Validation. Les champs obligatoires
 utilisent `@NotNull` ou `@NotBlank`, les montants utilisent `@DecimalMin("0.0")`, les textes

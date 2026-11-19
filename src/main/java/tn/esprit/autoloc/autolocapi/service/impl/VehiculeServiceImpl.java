@@ -2,11 +2,19 @@ package tn.esprit.autoloc.autolocapi.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.autolocapi.domain.Equipement;
+import tn.esprit.autoloc.autolocapi.domain.Maintenance;
 import tn.esprit.autoloc.autolocapi.domain.Vehicule;
 import tn.esprit.autoloc.autolocapi.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.autolocapi.repository.IEquipementRepository;
+import tn.esprit.autoloc.autolocapi.repository.IMaintenanceRepository;
 import tn.esprit.autoloc.autolocapi.repository.IVehiculeRepository;
 import tn.esprit.autoloc.autolocapi.service.IVehiculeService;
+import tn.esprit.autoloc.autolocapi.web.dto.ApiDtoMapper;
+import tn.esprit.autoloc.autolocapi.web.dto.VehiculeDto;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -14,6 +22,8 @@ import java.util.List;
 public class VehiculeServiceImpl implements IVehiculeService {
 
     private final IVehiculeRepository vehiculeRepository;
+    private final IEquipementRepository equipementRepository;
+    private final IMaintenanceRepository maintenanceRepository;
 
     @Override
     public Vehicule addVehicule(Vehicule vehicule) {
@@ -47,5 +57,32 @@ public class VehiculeServiceImpl implements IVehiculeService {
     public void removeVehicule(Long idVehicule) {
         retrieveVehicule(idVehicule);
         vehiculeRepository.deleteById(idVehicule);
+    }
+
+    @Override
+    @Transactional
+    public VehiculeDto affecterVehiculeAEquipement(Long idVehicule, Long idEquipement) {
+        Vehicule vehicule = retrieveVehicule(idVehicule);
+        Equipement equipement = equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new ResourceNotFoundException("Equipement", idEquipement));
+        if (vehicule.getEquipements() == null) {
+            vehicule.setEquipements(new java.util.HashSet<>());
+        }
+        vehicule.getEquipements().add(equipement);
+        return ApiDtoMapper.toDto(vehiculeRepository.save(vehicule));
+    }
+
+    @Override
+    @Transactional
+    public VehiculeDto affecterMaintenanceAvehicule(String description, String immatriculation) {
+        Vehicule vehicule = vehiculeRepository.findByImmatriculation(immatriculation)
+                .orElseThrow(() -> new IllegalArgumentException("Vehicule introuvable: " + immatriculation));
+        Maintenance maintenance = new Maintenance();
+        maintenance.setDescription(description);
+        maintenance.setDateDebut(LocalDate.now());
+        maintenance.setDateFin(LocalDate.now());
+        maintenance.setVehicule(vehicule);
+        maintenanceRepository.save(maintenance);
+        return ApiDtoMapper.toDto(vehicule);
     }
 }

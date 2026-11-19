@@ -42,4 +42,17 @@ public class ReservationController {
         service.removeReservation(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping("/{id}/client")
+    public ReservationResponseDTO affecterClient(@PathVariable Long id,
+                                                  @RequestParam String nom,
+                                                  @RequestParam String prenom) {
+        return service.affecterReservationAClient(id, nom, prenom);
+    }
+
+    @PostMapping("/avec-contrat")
+    public ReservationResponseDTO creerAvecContrat(
+            @Valid @RequestBody ReservationWithContratRequestDTO requestDTO) {
+        return service.creerReservationEtContratAssocie(requestDTO);
+    }
 }

@@ -2,11 +2,19 @@ package tn.esprit.autoloc.autolocapi.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.autolocapi.domain.Reservation;
+import tn.esprit.autoloc.autolocapi.domain.StatutReservation;
 import tn.esprit.autoloc.autolocapi.domain.Contrat;
 import tn.esprit.autoloc.autolocapi.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.autolocapi.repository.IReservationRepository;
 import tn.esprit.autoloc.autolocapi.repository.IContratRepository;
 import tn.esprit.autoloc.autolocapi.service.IContratService;
+import tn.esprit.autoloc.autolocapi.web.dto.ApiDtoMapper;
+import tn.esprit.autoloc.autolocapi.web.dto.ContratDto;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -14,6 +22,7 @@ import java.util.List;
 public class ContratServiceImpl implements IContratService {
 
     private final IContratRepository contratRepository;
+    private final IReservationRepository reservationRepository;
 
     @Override
     public Contrat addContrat(Contrat contrat) {
@@ -48,6 +57,24 @@ public class ContratServiceImpl implements IContratService {
     public void removeContrat(Long idContrat) {
         retrieveContrat(idContrat);
         contratRepository.deleteById(idContrat);
+    }
+
+    @Override
+    @Transactional
+    public ContratDto affecterContratAReservation(LocalDate dateSignature, LocalDate dateDebut,
+                                                   LocalDate dateFin) {
+        Reservation reservation = new Reservation();
+        reservation.setDateDebut(dateDebut);
+        reservation.setDateFin(dateFin);
+        reservation.setStatut(StatutReservation.EN_ATTENTE);
+        Reservation savedReservation = reservationRepository.save(reservation);
+
+        Contrat contrat = new Contrat();
+        contrat.setDateSignature(dateSignature);
+        contrat.setMontantTotal(BigDecimal.ZERO);
+        contrat.setValide(false);
+        contrat.setReservation(savedReservation);
+        return ApiDtoMapper.toDto(contratRepository.save(contrat));
     }
 
     private void requireValid(Contrat contrat) {

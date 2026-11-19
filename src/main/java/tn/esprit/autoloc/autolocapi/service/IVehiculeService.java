@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.autolocapi.service;
 
 import tn.esprit.autoloc.autolocapi.domain.Vehicule;
+import tn.esprit.autoloc.autolocapi.web.dto.VehiculeDto;
 
 import java.util.List;
 
@@ -10,4 +11,6 @@ public interface IVehiculeService {
     Vehicule retrieveVehicule(Long idVehicule);
     List<Vehicule> retrieveAllVehicules();
     void removeVehicule(Long idVehicule);
+    VehiculeDto affecterVehiculeAEquipement(Long idVehicule, Long idEquipement);
+    VehiculeDto affecterMaintenanceAvehicule(String description, String immatriculation);
 }

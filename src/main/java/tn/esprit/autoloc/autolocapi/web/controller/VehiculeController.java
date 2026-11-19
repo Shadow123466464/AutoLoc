@@ -42,4 +42,15 @@ public class VehiculeController {
         service.removeVehicule(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping("/{id}/equipement/{idEquipement}")
+    public VehiculeDto affecterEquipement(@PathVariable Long id, @PathVariable Long idEquipement) {
+        return service.affecterVehiculeAEquipement(id, idEquipement);
+    }
+
+    @PostMapping("/maintenance")
+    public VehiculeDto affecterMaintenance(@RequestParam String description,
+                                            @RequestParam String immatriculation) {
+        return service.affecterMaintenanceAvehicule(description, immatriculation);
+    }
 }

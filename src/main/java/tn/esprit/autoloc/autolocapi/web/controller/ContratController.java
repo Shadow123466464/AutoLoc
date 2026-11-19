@@ -61,4 +61,11 @@ public class ContratController {
         service.removeContrat(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping("/avec-reservation")
+    public ContratDto affecterReservation(@RequestParam java.time.LocalDate dateSignature,
+                                           @RequestParam java.time.LocalDate dateDebut,
+                                           @RequestParam java.time.LocalDate dateFin) {
+        return service.affecterContratAReservation(dateSignature, dateDebut, dateFin);
+    }
 }

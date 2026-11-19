@@ -94,6 +94,13 @@ public final class ApiDtoMapper {
                 entity.getVehicule() == null ? null : entity.getVehicule().getIdVehicule());
     }
 
+    public static ReservationResponseDTO toResponseDto(Reservation entity) {
+        return new ReservationResponseDTO(entity.getIdReservation(), entity.getDateDebut(), entity.getDateFin(),
+                entity.getStatut(), entity.getClient() == null ? null : entity.getClient().getIdClient(),
+                entity.getVehicule() == null ? null : entity.getVehicule().getIdVehicule(),
+                entity.getContrat() == null ? null : entity.getContrat().getIdContrat());
+    }
+
     public static Vehicule toEntity(VehiculeDto dto) {
         Vehicule entity = new Vehicule();
         entity.setIdVehicule(dto.idVehicule());
