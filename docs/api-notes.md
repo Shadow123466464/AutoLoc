@@ -40,6 +40,15 @@ Les opérations d'affectation sont implémentées dans les services et marquées
 `Contrat.reservation` sont modifiés dans la couche service, qui retourne ensuite un DTO.
 La création combinée enregistre d'abord la réservation, puis le contrat qui lui est associé.
 
+## G. Tâches planifiées
+
+Le scheduling Spring est activé dans `AutolocApiApplication`.
+`ContratSchedulerService` vérifie les contrats du lundi au vendredi à 7 h
+(`0 0 7 * * MON-FRI`) et signale dans les logs ceux dont la réservation se termine
+aujourd'hui ou dans les deux jours. `VehiculeSchedulerService` s'exécute chaque jour à 1 h
+(`0 0 1 * * *`) ; il passe à `TERMINEE` les réservations confirmées dont la date de fin
+est arrivée et remet leur véhicule à `DISPONIBLE`.
+
 Les DTO utilisés en entrée sont validés avec Jakarta Bean Validation. Les champs obligatoires
 utilisent `@NotNull` ou `@NotBlank`, les montants utilisent `@DecimalMin("0.0")`, les textes
 utilisent `@Size`, et l'adresse électronique de `ClientDto` utilise `@Email`. Les contrôleurs
