@@ -58,7 +58,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/csrf").authenticated()
-                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/**").authenticated()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/**").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.POST, "/**").hasRole("MANAGER")
                         .requestMatchers(org.springframework.http.HttpMethod.PUT, "/**").hasRole("MANAGER")
                         .requestMatchers(org.springframework.http.HttpMethod.DELETE, "/**").hasRole("MANAGER")
