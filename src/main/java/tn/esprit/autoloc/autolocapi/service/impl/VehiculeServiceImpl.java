@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.autolocapi.domain.Equipement;
+import tn.esprit.autoloc.autolocapi.domain.CategorieVehicule;
 import tn.esprit.autoloc.autolocapi.domain.Maintenance;
 import tn.esprit.autoloc.autolocapi.domain.Vehicule;
 import tn.esprit.autoloc.autolocapi.exception.ResourceNotFoundException;
@@ -14,6 +15,7 @@ import tn.esprit.autoloc.autolocapi.service.IVehiculeService;
 import tn.esprit.autoloc.autolocapi.web.dto.ApiDtoMapper;
 import tn.esprit.autoloc.autolocapi.web.dto.VehiculeDto;
 
+import java.time.LocalDateTime;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -84,5 +86,15 @@ public class VehiculeServiceImpl implements IVehiculeService {
         maintenance.setVehicule(vehicule);
         maintenanceRepository.save(maintenance);
         return ApiDtoMapper.toDto(vehicule);
+    }
+
+    @Override
+    public List<VehiculeDto> rechercherVehiculesDisponibles(String ville, CategorieVehicule categorie,
+                                                             LocalDateTime dateDebut, LocalDateTime dateFin) {
+        if (ville == null || ville.isBlank() || categorie == null || dateDebut == null || dateFin == null
+                || dateFin.isBefore(dateDebut)) {
+            throw new IllegalArgumentException("La ville, la catégorie et une période valide sont obligatoires");
+        }
+        return vehiculeRepository.findVehiculesDisponibles(ville, categorie, dateDebut, dateFin);
     }
 }

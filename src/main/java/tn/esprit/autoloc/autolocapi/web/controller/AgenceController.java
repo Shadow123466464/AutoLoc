@@ -8,6 +8,7 @@ import tn.esprit.autoloc.autolocapi.service.IAgenceService;
 import tn.esprit.autoloc.autolocapi.web.dto.*;
 
 import java.util.List;
+import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/agences")
@@ -40,5 +41,15 @@ public class AgenceController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.removeAgence(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/contrats-superieurs")
+    public List<AgenceDto> agencesAvecContratSuperieur(@RequestParam BigDecimal montant) {
+        return service.rechercherAgencesAvecContratSuperieurA(montant);
+    }
+
+    @GetMapping("/chiffre-affaires")
+    public List<AgenceRevenueDto> chiffreAffairesParAgence() {
+        return service.chiffreAffairesParAgence();
     }
 }

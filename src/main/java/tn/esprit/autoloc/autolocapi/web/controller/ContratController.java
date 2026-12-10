@@ -64,8 +64,18 @@ public class ContratController {
 
     @PostMapping("/avec-reservation")
     public ContratDto affecterReservation(@RequestParam java.time.LocalDate dateSignature,
-                                           @RequestParam java.time.LocalDate dateDebut,
-                                           @RequestParam java.time.LocalDate dateFin) {
+                                           @RequestParam java.time.LocalDateTime dateDebut,
+                                           @RequestParam java.time.LocalDateTime dateFin) {
         return service.affecterContratAReservation(dateSignature, dateDebut, dateFin);
+    }
+
+    @GetMapping("/client")
+    public List<ContratDto> contratsDuClient(@RequestParam String nom, @RequestParam String prenom) {
+        return service.rechercherContratsClient(nom, prenom);
+    }
+
+    @GetMapping("/echeance")
+    public List<ContratDto> contratsArrivantAEcheance(@RequestParam long heures) {
+        return service.rechercherContratsArrivantAEcheance(heures);
     }
 }

@@ -8,6 +8,8 @@ import tn.esprit.autoloc.autolocapi.service.IVehiculeService;
 import tn.esprit.autoloc.autolocapi.web.dto.*;
 
 import java.util.List;
+import java.time.LocalDateTime;
+import org.springframework.format.annotation.DateTimeFormat;
 
 @RestController
 @RequestMapping("/vehicules")
@@ -52,5 +54,14 @@ public class VehiculeController {
     public VehiculeDto affecterMaintenance(@RequestParam String description,
                                             @RequestParam String immatriculation) {
         return service.affecterMaintenanceAvehicule(description, immatriculation);
+    }
+
+    @GetMapping("/disponibles")
+    public List<VehiculeDto> rechercherDisponibles(
+            @RequestParam String ville,
+            @RequestParam tn.esprit.autoloc.autolocapi.domain.CategorieVehicule categorie,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateFin) {
+        return service.rechercherVehiculesDisponibles(ville, categorie, dateDebut, dateFin);
     }
 }

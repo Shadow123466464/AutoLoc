@@ -8,6 +8,8 @@ import tn.esprit.autoloc.autolocapi.service.IReservationService;
 import tn.esprit.autoloc.autolocapi.web.dto.*;
 
 import java.util.List;
+import java.time.LocalDateTime;
+import org.springframework.format.annotation.DateTimeFormat;
 
 @RestController
 @RequestMapping("/reservations")
@@ -54,5 +56,14 @@ public class ReservationController {
     public ReservationResponseDTO creerAvecContrat(
             @Valid @RequestBody ReservationWithContratRequestDTO requestDTO) {
         return service.creerReservationEtContratAssocie(requestDTO);
+    }
+
+    @GetMapping("/recherche")
+    public List<ReservationResponseDTO> rechercher(
+            @RequestParam Long clientId,
+            @RequestParam Long vehiculeId,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fin) {
+        return service.rechercherReservations(clientId, vehiculeId, debut, fin);
     }
 }

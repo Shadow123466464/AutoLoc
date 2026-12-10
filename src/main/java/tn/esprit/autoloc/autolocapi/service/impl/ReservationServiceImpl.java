@@ -18,6 +18,7 @@ import tn.esprit.autoloc.autolocapi.web.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.autolocapi.web.dto.ReservationWithContratRequestDTO;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -98,6 +99,18 @@ public class ReservationServiceImpl implements IReservationService {
         contratRepository.save(contrat);
         reservation.setContrat(contrat);
         return ApiDtoMapper.toResponseDto(reservation);
+    }
+
+    @Override
+    public List<ReservationResponseDTO> rechercherReservations(Long clientId, Long vehiculeId,
+                                                                LocalDateTime debut, LocalDateTime fin) {
+        if (debut == null || fin == null || fin.isBefore(debut)) {
+            throw new IllegalArgumentException("La période de recherche est invalide");
+        }
+        return reservationRepository
+                .findByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                        clientId, vehiculeId, debut, fin)
+                .stream().map(ApiDtoMapper::toResponseDto).toList();
     }
 
     private void requireValid(Reservation reservation) {

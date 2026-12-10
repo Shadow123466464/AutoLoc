@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.autolocapi.repository.IContratRepository;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Service
 @RequiredArgsConstructor
@@ -20,14 +20,14 @@ public class ContratSchedulerService {
     @Scheduled(cron = "0 0 7 * * MON-FRI")
     @Transactional(readOnly = true)
     public void identifierContratsArrivantAEcheance() {
-        LocalDate aujourdHui = LocalDate.now();
-        LocalDate limite = aujourdHui.plusDays(2);
+        LocalDateTime maintenant = LocalDateTime.now();
+        LocalDateTime limite = maintenant.plusHours(48);
 
         contratRepository.findAll().stream()
                 .filter(contrat -> contrat.getReservation() != null)
                 .filter(contrat -> {
-                    LocalDate dateFin = contrat.getReservation().getDateFin();
-                    return dateFin != null && !dateFin.isBefore(aujourdHui) && !dateFin.isAfter(limite);
+                    LocalDateTime dateFin = contrat.getReservation().getDateFin();
+                    return dateFin != null && !dateFin.isBefore(maintenant) && !dateFin.isAfter(limite);
                 })
                 .forEach(contrat -> logger.warn(
                         "Le contrat {} arrive à échéance le {} (réservation {}).",

@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "reservation")
@@ -20,9 +20,9 @@ public class Reservation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idReservation;
 
-    private LocalDate dateDebut;
+    private LocalDateTime dateDebut;
 
-    private LocalDate dateFin;
+    private LocalDateTime dateFin;
 
     @Enumerated(EnumType.STRING)
     private StatutReservation statut;

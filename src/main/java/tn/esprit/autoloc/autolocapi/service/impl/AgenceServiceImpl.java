@@ -6,7 +6,10 @@ import tn.esprit.autoloc.autolocapi.domain.Agence;
 import tn.esprit.autoloc.autolocapi.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.autolocapi.repository.IAgenceRepository;
 import tn.esprit.autoloc.autolocapi.service.IAgenceService;
+import tn.esprit.autoloc.autolocapi.web.dto.AgenceDto;
+import tn.esprit.autoloc.autolocapi.web.dto.AgenceRevenueDto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -47,5 +50,16 @@ public class AgenceServiceImpl implements IAgenceService {
     public void removeAgence(Long idAgence) {
         retrieveAgence(idAgence);
         agenceRepository.deleteById(idAgence);
+    }
+
+    @Override
+    public List<AgenceDto> rechercherAgencesAvecContratSuperieurA(BigDecimal montant) {
+        return agenceRepository.findDistinctByVehicules_Reservations_Contrat_MontantTotalGreaterThan(montant)
+                .stream().map(tn.esprit.autoloc.autolocapi.web.dto.ApiDtoMapper::toDto).toList();
+    }
+
+    @Override
+    public List<AgenceRevenueDto> chiffreAffairesParAgence() {
+        return agenceRepository.findChiffreAffairesParAgence();
     }
 }

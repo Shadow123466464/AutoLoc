@@ -8,7 +8,7 @@ import tn.esprit.autoloc.autolocapi.domain.Vehicule;
 import tn.esprit.autoloc.autolocapi.repository.IReservationRepository;
 import tn.esprit.autoloc.autolocapi.repository.IVehiculeRepository;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -28,7 +28,7 @@ class VehiculeSchedulerServiceTest {
         Vehicule vehicule = new Vehicule();
         vehicule.setStatut(StatutVehicule.LOUE);
         Reservation reservation = new Reservation();
-        reservation.setDateFin(LocalDate.now());
+        reservation.setDateFin(LocalDateTime.now().minusMinutes(1));
         reservation.setStatut(StatutReservation.CONFIRMEE);
         reservation.setVehicule(vehicule);
         when(reservationRepository.findAll()).thenReturn(List.of(reservation));

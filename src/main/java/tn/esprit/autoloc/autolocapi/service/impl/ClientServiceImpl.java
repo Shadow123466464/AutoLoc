@@ -1,11 +1,13 @@
 package tn.esprit.autoloc.autolocapi.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.autolocapi.domain.Client;
 import tn.esprit.autoloc.autolocapi.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.autolocapi.repository.IClientRepository;
 import tn.esprit.autoloc.autolocapi.service.IClientService;
+import tn.esprit.autoloc.autolocapi.web.dto.ClientReservationCountDto;
 
 import java.util.List;
 
@@ -50,6 +52,11 @@ public class ClientServiceImpl implements IClientService {
     public void removeClient(Long idClient) {
         retrieveClient(idClient);
         clientRepository.deleteById(idClient);
+    }
+
+    @Override
+    public List<ClientReservationCountDto> topClientsParReservations() {
+        return clientRepository.findClientsParNombreReservations(PageRequest.of(0, 5));
     }
 
     private void requireValid(Client client) {

@@ -42,4 +42,9 @@ public class ClientController {
         service.removeClient(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/top-reservations")
+    public List<ClientReservationCountDto> topClientsParReservations() {
+        return service.topClientsParReservations();
+    }
 }

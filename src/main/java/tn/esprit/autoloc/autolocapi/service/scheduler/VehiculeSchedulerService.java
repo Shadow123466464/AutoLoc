@@ -10,7 +10,7 @@ import tn.esprit.autoloc.autolocapi.domain.StatutVehicule;
 import tn.esprit.autoloc.autolocapi.repository.IReservationRepository;
 import tn.esprit.autoloc.autolocapi.repository.IVehiculeRepository;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Service
 @RequiredArgsConstructor
@@ -22,12 +22,12 @@ public class VehiculeSchedulerService {
     @Scheduled(cron = "0 0 1 * * *")
     @Transactional
     public void terminerLocationsEtLibererVehicules() {
-        LocalDate aujourdHui = LocalDate.now();
+        LocalDateTime maintenant = LocalDateTime.now();
 
         for (Reservation reservation : reservationRepository.findAll()) {
             if (reservation.getStatut() == StatutReservation.CONFIRMEE
                     && reservation.getDateFin() != null
-                    && !reservation.getDateFin().isAfter(aujourdHui)) {
+                    && !reservation.getDateFin().isAfter(maintenant)) {
                 reservation.setStatut(StatutReservation.TERMINEE);
 
                 if (reservation.getVehicule() != null) {

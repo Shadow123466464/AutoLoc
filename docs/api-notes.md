@@ -49,6 +49,30 @@ aujourd'hui ou dans les deux jours. `VehiculeSchedulerService` s'exécute chaque
 (`0 0 1 * * *`) ; il passe à `TERMINEE` les réservations confirmées dont la date de fin
 est arrivée et remet leur véhicule à `DISPONIBLE`.
 
+## H. Requêtes de recherche (Atelier 8)
+
+Les requêtes dérivées par nom de méthode sont dans les repositories concernés ; les requêtes
+agrégées et de disponibilité utilisent JPQL avec `@Query`. Les réponses des endpoints sont des
+DTO. Les dates de réservation sont maintenant des `LocalDateTime` pour pouvoir filtrer une
+échéance à l'heure près. Hibernate `ddl-auto=update` convertit les colonnes existantes ; les
+anciennes dates sans heure deviennent minuit. Les clients doivent envoyer les nouvelles dates au
+format ISO `yyyy-MM-dd'T'HH:mm:ss`.
+
+| Besoin | Endpoint |
+|---|---|
+| Contrats d'un client | `GET /api/contrats/client?nom=Ali&prenom=Amine` |
+| Réservations d'un client et véhicule par date de fin | `GET /api/reservations/recherche?clientId=1&vehiculeId=2&debut=2026-12-01T00:00:00&fin=2026-12-31T23:59:59` |
+| Agences avec contrat supérieur au montant | `GET /api/agences/contrats-superieurs?montant=1000` |
+| Véhicules disponibles | `GET /api/vehicules/disponibles?ville=Tunis&categorie=BERLINE&dateDebut=2026-12-15T09:00:00&dateFin=2026-12-18T18:00:00` |
+| Chiffre d'affaires par agence | `GET /api/agences/chiffre-affaires` |
+| Contrats arrivant à échéance sous N heures | `GET /api/contrats/echeance?heures=48` |
+| Top 5 des clients par réservations | `GET /api/clients/top-reservations` |
+
+Pour tester : démarrer l'application et ouvrir Swagger UI à `/api/swagger-ui.html`, ou envoyer
+les requêtes GET ci-dessus dans Postman/CoolRequest avec l'authentification configurée pour
+l'API. Les bornes de chevauchement de réservation sont inclusives ; les réservations annulées
+ne rendent pas un véhicule indisponible.
+
 Les DTO utilisés en entrée sont validés avec Jakarta Bean Validation. Les champs obligatoires
 utilisent `@NotNull` ou `@NotBlank`, les montants utilisent `@DecimalMin("0.0")`, les textes
 utilisent `@Size`, et l'adresse électronique de `ClientDto` utilise `@Email`. Les contrôleurs

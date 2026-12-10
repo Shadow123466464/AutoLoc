@@ -15,6 +15,7 @@ import tn.esprit.autoloc.autolocapi.web.dto.ContratDto;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -61,8 +62,8 @@ public class ContratServiceImpl implements IContratService {
 
     @Override
     @Transactional
-    public ContratDto affecterContratAReservation(LocalDate dateSignature, LocalDate dateDebut,
-                                                   LocalDate dateFin) {
+    public ContratDto affecterContratAReservation(LocalDate dateSignature, LocalDateTime dateDebut,
+                                                   LocalDateTime dateFin) {
         Reservation reservation = new Reservation();
         reservation.setDateDebut(dateDebut);
         reservation.setDateFin(dateFin);
@@ -75,6 +76,21 @@ public class ContratServiceImpl implements IContratService {
         contrat.setValide(false);
         contrat.setReservation(savedReservation);
         return ApiDtoMapper.toDto(contratRepository.save(contrat));
+    }
+
+    @Override
+    public List<ContratDto> rechercherContratsClient(String nom, String prenom) {
+        return contratRepository.findByReservation_Client_NomAndReservation_Client_Prenom(nom, prenom)
+                .stream().map(ApiDtoMapper::toDto).toList();
+    }
+
+    @Override
+    public List<ContratDto> rechercherContratsArrivantAEcheance(long heures) {
+        if (heures <= 0) {
+            throw new IllegalArgumentException("Le nombre d'heures doit être positif");
+        }
+        LocalDateTime maintenant = LocalDateTime.now();
+        return contratRepository.findContratsArrivantAEcheance(maintenant, maintenant.plusHours(heures));
     }
 
     private void requireValid(Contrat contrat) {
